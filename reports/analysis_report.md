@@ -121,7 +121,7 @@ The table above showed that there were 2,965 orders with NULL value in `order_de
 
 The table above revealed two types of inconsistencies between `order_status` and `order_delivered_cust_date`. First, 8 orders with `delivered` status had missing delivery timestamps. Second, 6 orders with a `canceled` status had recorded delivery timestamps, which should not be expected for canceled orders. These records were considered anomalous due to the inconsistency between their order statuses and delivery timestamps. Therefore, they were excluded from the analysis. Other records with NULL values in `order_delivered_cust_date` were also excluded, as their actual delivery dates were unavailable. 
 
-This filtering ensured that only order with valid delivery timestamps were included in the delivery performance analysis. As a result, a total of **96,470 orders** with valid delivery timestamps were retained for further analysis 
+This filtering ensured that only order with valid delivery timestamps were included in the delivery performance analysis. As a result, a total of **96,470 orders** with valid delivery timestamps were retained for further analysis and saved as `delivery_performance` view.
 
 ### **4.1.4. Analysis & Findings**
 #### **A. Delivery Performance Classification**
@@ -242,11 +242,35 @@ How does delivery performance relate to customer satisfaction in the Olist Marke
 | **Review Score Distribution** | The number and proportion of orders receiving each review score (1–5) within each delivery group.|
 
 ### **4.2.3. Data Preparation & Quality Assessment**
-1. data selection & joining
-2. delivery status classification
-3. missing value assessment
-4. duplicate assessment
-5. final dataset validation
+#### **1. Dataset Preparation**
+
+The analysis for RQ2 integrated two datasets:  `delivery_performance` and `order_reviews_dataset`. The `delivery_performance` view (derived from `orders_dataset`) was used as the primary dataset. It contains orders with a `delivered` status and non-null actual delivery dates. The review dataset was cleaned before joining it with `delivery_performance` to ensure that each order was associated with only one review record.
+
+#### **2. Data Quality Assessment**
+The initial `order_reviews_dataset` contained **99,224 records**. During the quality assessment, duplicate `review_id` values were identified:
+
+- A total of 789 `review_id` values appeared more than once, representing 1,603 records.
+- All duplicated `review_id` values had consistent review attributes, including review scores, comments, and timestamps, but were associated with multiple `order_id` values.
+- Further investigation revealed that these duplicated review IDs were associated with the same customer but could be linked to multiple orders. Some of these order relationships also showed inconsistencies when compared with purchase and review creation timestamps.
+
+Several additional checks were performed to investigate these relationships, including examining customer identities, order statuses, purchase timestamps, and seller associations. However, the underlying cause of these inconsistencies could not be established using the available dataset.
+
+Since it was not possible to reliably determine which order each duplicated review was originally intended to represent, **all records associated with duplicated `review_id` values were excluded** rather than arbitrarily assigning reviews to orders.
+
+After this step, 97,621 records remained. A secondary check resolved 91 redundant `order_id` entries by filtering for the latest `review_creation_date` per order.
+
+#### **3. Final Dataset**
+
+After the cleaning process, the resulting review dataset contained 97,530 records, with unique `review_id` and `order_id` values.
+
+The cleaned review dataset was then joined with `delivery_performance` using an INNER JOIN on `order_id`. The resulting dataset contained **94,774 records**, with no duplicate orders or reviews, excluding 2,756 records without corresponding valid delivered orders. 
+
+The final dataset consisted of:
+
+- 94,774 delivered orders with valid review records.
+- 87,203 on-time deliveries (92.01%).
+- 7,571 late deliveries (7.99%).
+
 ### **4.2.4. Analysis & Findings**
 ### **4.2.5. Business Insights & Recommendations**
 
