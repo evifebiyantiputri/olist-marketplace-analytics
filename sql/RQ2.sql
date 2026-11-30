@@ -407,14 +407,49 @@ FROM delivery_performance dp
 INNER JOIN clean_reviews cr
     ON dp.order_id = cr.order_id;
 
+-- ================================================================
+-- CREATE VIEW FOR JOIN REVIEW AND ORDER TABLE
+CREATE VIEW delivery_review AS
 SELECT
+    dp.order_id,
+    dp.order_purchase_timestamp,
+    dp.order_delivered_customer_date,
+    dp.order_estimated_delivery_date,
+
     CASE
-        WHEN order_delivered_customer_date <= order_estimated_delivery_date
-            THEN 'On-time'
+        WHEN dp.order_delivered_customer_date
+             <= dp.order_estimated_delivery_date
+        THEN 'On-time'
         ELSE 'Late'
     END AS delivery_status,
-    COUNT(*) AS total_orders
+
+    cr.review_id,
+    cr.review_score,
+    cr.review_creation_date,
+    cr.review_answer_timestamp
+
 FROM delivery_performance dp
 INNER JOIN clean_reviews cr
-    ON dp.order_id = cr.order_id
+    ON dp.order_id = cr.order_id;
+-- ==============================================================================
+-- GROUPING + TOTAL + AVG
+SELECT delivery_status,
+    COUNT(*) AS total_orders,
+	round(AVG(review_score), 2) as average_review_score
+FROM delivery_review
 GROUP BY delivery_status;
+
+-- =======================================================================
+-- TOTAL ORDERS PER REVIEW SCORE AND DELIVERY STATUS
+SELECT
+review_score,
+delivery_status,
+COUNT (*) as total_orders,
+ROUND(COUNT(*) * 100.0/SUM(COUNT(*)) 
+   OVER (PARTITION BY CASE WHEN order_delivered_customer_date <= order_estimated_delivery_date
+   THEN 'On-time'
+   ELSE 'Late'
+   END), 2) AS percentage
+FROM delivery_review
+GROUP BY review_score, delivery_status
+ORDER BY delivery_status

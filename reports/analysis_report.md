@@ -148,7 +148,7 @@ The minimum delay was approximately 0.003 days, indicating that the order was de
 
 The histogram below illustrates the distribution of late delivery durations.
 
-![Late Delivery Duration Histogram](figures/RQ1/late_delivery_hist.png)
+![Late Delivery Duration Histogram](figures/RQ1_late_delivery_hist.png)
 
 The histogram shows a highly right-skewed distribution of late delivery durations. Most late orders experienced relatively short delays, while the frequency decreased sharply as the delay duration increased. However, a small number of orders experienced considerably longer delays, with some extending to nearly 190 days. This pattern indicates that while the majority of late deliveries were delayed for relatively short periods, a few orders experienced extremely long delays.
 
@@ -156,7 +156,7 @@ The histogram shows a highly right-skewed distribution of late delivery duration
 
 To detect potential outliers in late delivery durations, the Interquartile Range (IQR) method was applied. The upper bound was approximately 27 days, categorizing any deliveriy exceeding this limit as an outlier. In total of 505 orders, representing 6.45% of all late orders were identifed as outliers. This indicates that only a small proportion of late orders experienced exceptionally long delays, while the remaining 93.55% had delays within the IQR-based upper boundary.
 
-![Late Delivery Boxplot](figures/RQ1/boxplot.png)
+![Late Delivery Boxplot](figures/RQ1_boxplot.png)
 
 The boxplot also shows several extreme values past the upper whisker, reflecting the small proportion of orders with considerably longer delivery delays.
 
@@ -168,7 +168,7 @@ Monthly delivery performance was evaluated by grouping orders according to their
 
 This metric shows the number of orders delivered later than their estimated delivery dates in each purchase month.
 
-![Monthly Late Delivery Count](figures/RQ1/monthly_late_deliveries.png)
+![Monthly Late Delivery Count](figures/RQ1_monthly_late_deliveries.png)
 
 The chart shows that the number of late deliveries generally increased throughout 2017 and reached a significant peak of 1,496 late orders in March 2018. Another notable spike occurred in November 2017, at 1,043 late orders. Following the peak in March 2018, the number of late deliveries decreased considerably in April 2018 to 361 orders.
 
@@ -176,7 +176,7 @@ The chart shows that the number of late deliveries generally increased throughou
 
 Whereas the previous chart shows the number of late deliveries, the monthly late delivery rate measures the proportion of late orders relative to the total number of orders purchased in each month.
 
-![Monthly Late Delivery Rate](figures/RQ1/monthly_late_deliveries_rate.png)
+![Monthly Late Delivery Rate](figures/RQ1_monthly_late_deliveries_rate.png)
 
 The monthly late delivery rate shows a similar upward tren to the volume pattern in several months, with noticeable increases in November 2017, February 2018, and March 2018. The highest rate occurred in March 2018, reaching 21.36%, indicating that approximately one in five orders placed that month arrived late. The rate then dropped to 5.31% in April 2018.
 
@@ -205,7 +205,7 @@ Monthly trends showed noticeable fluctuations in delivery performance, especiall
 
 Late delivery count measures total delayed volume, whereas the late delivery rate indicates the proportion of delayed orders relative to total orders. Considering both metrics is important because a high number of late orders does not necessarily indicate poor delivery performance if the total order volume is also high. Monitoring both metrics provides a far more balanced understanding of delivery performance over time.
 
-#### **B. Business Recommendations**
+#### **B. Recommendations**
 
 Based on the identified business insights, several recommendations can be proposed to improve delivery performance:
 
@@ -242,11 +242,11 @@ How does delivery performance relate to customer satisfaction in the Olist Marke
 | **Review Score Distribution** | The number and proportion of orders receiving each review score (1–5) within each delivery group.|
 
 ### **4.2.3. Data Preparation & Quality Assessment**
-#### **1. Dataset Preparation**
+#### **A. Dataset Preparation**
 
 The analysis for RQ2 integrated two datasets:  `delivery_performance` and `order_reviews_dataset`. The `delivery_performance` view (derived from `orders_dataset`) was used as the primary dataset. It contains orders with a `delivered` status and non-null actual delivery dates. The review dataset was cleaned before joining it with `delivery_performance` to ensure that each order was associated with only one review record.
 
-#### **2. Data Quality Assessment**
+#### **B. Data Quality Assessment**
 The initial `order_reviews_dataset` contained **99,224 records**. During the quality assessment, duplicate `review_id` values were identified:
 
 - A total of 789 `review_id` values appeared more than once, representing 1,603 records.
@@ -259,20 +259,73 @@ Since it was not possible to reliably determine which order each duplicated revi
 
 After this step, 97,621 records remained. A secondary check resolved 91 redundant `order_id` entries by filtering for the latest `review_creation_date` per order.
 
-#### **3. Final Dataset**
+#### **C. Final Dataset**
 
 After the cleaning process, the resulting review dataset contained 97,530 records, with unique `review_id` and `order_id` values.
 
 The cleaned review dataset was then joined with `delivery_performance` using an INNER JOIN on `order_id`. The resulting dataset contained **94,774 records**, with no duplicate orders or reviews, excluding 2,756 records without corresponding valid delivered orders. 
 
-The final dataset consisted of:
-
-- 94,774 delivered orders with valid review records.
-- 87,203 on-time deliveries (92.01%).
-- 7,571 late deliveries (7.99%).
-
 ### **4.2.4. Analysis & Findings**
+#### **A. Delivery Performance and Average Review Score**
+
+| **Delivery Status** | **Total Orders** | **Percentage** | **Average Review Score** |
+| :---: | :---: | :---: | :---: |
+| Late | 7,571 | 92.01% | 2.57 |
+| On-time | 87,203 | 7.99% | 4.3 |
+
+The analysis was conducted using 94,774 delivered orders with valid delivery statuses and customer review scores. Of these orders, 87,203 orders (92.01%) were delivered on time, whereas 7,571 (7.99%) experienced late delivery. When comparing average review scores, on-time deliveries received an average score of 4.30 out of 5, considerably higher than late deliveries, which received an average score of 2.57 out of 5.
+
+This baseline comparison suggests a noticeable difference in customer satisfaction between the two delivery groups, with on-time deliveries associated with higher average review scores.
+
+#### **B. Review Score Distribution by Delivery Status**
+
+To further examine the relationship between delivery performance and customer satisfaction, the distribution of review scores was analyzed separately for on-time and late deliveries.
+
+| **Review Score** | **Late Orders** | **Late (%)** | **On-time Orders** | **On-time (%)**
+| :---: | :---: | :---: | :---: | :---: |
+|1|3495|46.16%|5672|6.5%|
+|2|593|7.83%|2280|2.61%|
+|3|865|11.43%|6938|7.96%|
+|4|933|12.32%|17787|20.4%|
+|5|1685|22.26%|54526|62.53%|
+|**Total**|**7,571**|**100%**|**87,203**|**100%**|
+
+The following 100% stacked bar chart illustrates the proportion of each review score within on-time and late deliveries.
+
+![Review Score Distirbution Stack Bar](figures/RQ2_stack_bar.png)
+
+The results show contrasting patterns in customer reviews:
+- **Late deliveries**: 46.16% of orders received a review score of 1, while 53.99% received scores of either 1 or 2. 
+- **On-time deliveries**: 62.53% of orders received a score of 5, and 82.93% received scores of either 4 or 5.
+
+The contrast is particularly noticeable at both ends of the rating scale. Late deliveries have a substantially higher proportion of the lowest review score (1-star), whereas on-time deliveries are predominantly associated with higher review scores. This pattern suggests that customers tend to provide less favorable reviews for late delivery orders.
+
+#### **C. Statistical Test and Effect Size**
+A Mann–Whitney U test was performed to determine whether the observed difference in review score distributions was statistically significant.
+
+The test resulted in a p-value < 0.001, indicating a **statistically significant difference in review score distributions between on-time and late deliveries**. Therefore, the null hypothesis of equal review score distributions is rejected.
+
+Cliff's Delta was also calculated to assess the strength of this difference. The resulting value was 0.5546, indicating **a large effect size**. Its positive value suggests that **on-time deliveries tend to receive higher review scores than late deliveries**.
+
+Overall, the statistical test confirm the descriptive findings, demonstrating a strong relationship between delivery performance and customer satisfaction in the analyzed dataset.
+
 ### **4.2.5. Business Insights & Recommendations**
+#### **A. Business Insights**
+Based on the delivery performance and customer satisfaction analysis, three key insights stand out:
+
+1. **On-time fulfillment maximizes positive reviews.** On-time deliveries tend to receive more favorable reviews, with 82.93% receiving scores of 4 or 5. In contrast, 53.99% of late deliveries receive scores of 1 or 2.
+
+2. **Late deliveries are associated with a higher proportion of negative customer reviews.** Nearly half (46.16%) of late deliveries receive the lowest review score (1-star), compared to only 6.50% of on-time deliveries. This highlights the potential consequences of delivery delays for customer experience.
+
+3. **Delivery performance is an important aspect of the overall customer experience.** The statistically significant difference and large effect size (Cliff's Delta = 0.5546) reinforce the importance of maintaining reliable delivery performance in the Olist Marketplace.
+
+#### **B. Recommendations**
+
+1. **Prioritize the reduction of late deliveries.** Olist should focus on improving delivery reliability by identifying operational factors that contribute to delays and working with relevant logistics partners to resolve recurring issues.
+
+2. **Monitor delivery performance alongside customer satisfaction.** Delivery status and customer review scores should be monitored together to identify potential declines in customer experience associated with delivery delays.
+
+3. **Establish early intervention for delayed orders.** Orders at risk of missing their estimated delivery dates should be identified early. Early customer notifications and appropriate support measures could help manage customer expectations and reduce dissatisfaction.
 
 ## **4.3. RQ3 - Delivery Delays by Product Category**
 ### **4.3.1. Business Question & Objectives**
