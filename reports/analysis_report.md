@@ -13,7 +13,7 @@ What can an analysis of delivery performance across different operational dimens
 This project addresses the main business question through five research questions:
 1. How does the Olist Marketplace perform in terms of delivery reliability and timeliness?
 2. How does delivery performance relate to customer satisfaction in the Olist Marketplace?
-3. How does delivery performance vary across different product categories?
+3. How does delivery performance vary across different product categories in the Olist Marketplace?
 4. How does delivery performance vary across different sellers?
 5. How does delivery performance vary across different customer locations?
 
@@ -238,8 +238,9 @@ How does delivery performance relate to customer satisfaction in the Olist Marke
 |  **Metric** | **Definition** |
 | --- | --- |
 | **Delivery Status**| Orders are classified into two categories based on the comparison between the actual delivery date and the estimated delivery date: <br>**- On Time:** Orders delivered on or before the estimated delivery date.<br>**- Late:** Orders delivered after the estimated delivery date. |
-| **Average Review Score** | The average customer review score for each delivery group, measured on a scale of 1 to 5. |
-| **Review Score Distribution** | The number and proportion of orders receiving each review score (1–5) within each delivery group.|
+| **Review Score** | Customer rating assigned to an order, measured on a scale from 1 (lowest rating) to 5 (highest rating).|
+| **Average Review Score** | The average customer review score for each delivery status group. |
+
 
 ### **4.2.3. Data Preparation & Quality Assessment**
 #### **A. Dataset Preparation**
@@ -329,6 +330,15 @@ Based on the delivery performance and customer satisfaction analysis, three key 
 
 ## **4.3. RQ3 - Delivery Delays by Product Category**
 ### **4.3.1. Business Question & Objectives**
+#### **A. Business Question**
+How does delivery performance vary across different product categories in the Olist Marketplace?
+
+#### **B. Objectives**
+1. Examine the distribution of orders across different product categories.
+2. Evaluate and compare late delivery rates across product categories to identify categories with higher delivery delays.
+3. Assess whether categories with high late delivery rates are influenced by relatively low order volumes.
+4. Visualize delivery performance across product categories to highlight differences and identify notable patterns.
+
 ### **4.3.2. Metrics & Definitions**
 ### **4.3.3. Data Preparation & Quality Assessment**
 ### **4.3.4. Analysis & Findings**
