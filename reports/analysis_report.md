@@ -340,9 +340,79 @@ How does delivery performance vary across different product categories in the Ol
 4. Visualize delivery performance across product categories to highlight differences and identify notable patterns.
 
 ### **4.3.2. Metrics & Definitions**
+|  **Metric** | **Definition** |
+| --- | --- |
+| **Delivery Status**| Orders are classified into two categories based on the comparison between the actual delivery date and the estimated delivery date: <br>**- On Time:** Orders delivered on or before the estimated delivery date.<br>**- Late:** Orders delivered after the estimated delivery date. |
+
 ### **4.3.3. Data Preparation & Quality Assessment**
+### Data Preparation & Quality Assessment
+
+Several data quality issues were identified in the datasets used for the category-level delivery analysis.
+
+- **Missing Product Categories:** Out of 32,951 products across 73 categories, 610 products had missing product category information in `products_dataset`. These products accounted for 1,603 order item records and were excluded from the analysis. After filtering, the clean products dataset contained 32,341 products across 73 categories.
+
+- **Missing Category Translations:** The `category_name_translation_dataset` contained English translations for 71 of the 73 product categories. Two categories, `pc_gamer` and `portateis_cozinha_e_preparadores_de_alimentos`, had no available translations, accounting for 9 and 15 order item records, respectively. These 24 records were retained using their original category names.
+
+- **Order Items and Delivery Data Integrity:** The `order_item_dataset` contained 112,650 records representing 98,666 unique orders and 32,951 unique products. No missing values were found in `order_id` or `product_id`. All 96,470 orders in the `delivery_performance` view dataset were successfully matched with order item records.
+
+- **Final Dataset Validation:** The final merged dataset contained 108,652 records, covering 95,138 unique orders and 31,630 unique products. No missing values were identified in the key analytical columns, including order ID, product ID, product category, actual delivery date, and estimated delivery date.
+
+These checks ensured that the resulting dataset contained valid delivery and product category information for the subsequent analysis.
+
 ### **4.3.4. Analysis & Findings**
+#### **1. Order Distribution Across Product Categories**
+
+![Total Orders per Category](figures/RQ3_total_orders.png)
+
+The analysis covered 73 product categories, with substantial differences in order volume across categories. The `bed_bath_table` category with 9,272 orders was the highest number of orders, followed by `health_beauty` with 8,647 orders and `sports_leisure` with 7,529 orders.
+
+In contrast, several categories recorded considerably fewer orders. For example, `security_and_services` had only 2 orders, while `fashion_childrens_clothes` recorded 7 orders.
+
+The average number of orders per category was 1,313 orders, whereas the median was only 241 orders. This considerable difference indicates that order volume was not evenly distributed, with a relatively small number of categories accounting for substantially higher order volumes than others.
+
+#### **2. Late Delivery Rate Across Product Categories**
+
+![Total Orders per Category](figures/RQ3_bar_chart.png)
+
+Across the 73 evaluated product categories, late delivery rates ranged from 0% to 16.67%, with a median of 7.39%. The highest late delivery rate was observed in `home_comfort_2` at 16.67%, followed by `furniture_mattress_and_upholstery` at 13.51%, `audio` at 12.93%, and `fashion_underwear_beach` at 12.82%.
+
+However, the categories with the highest late delivery rates did not necessarily have the largest order volumes. For instance, `home_comfort_2` reached its 16.67% rate on just 24 total orders with 4 late deliveries. On the other hand, `audio` at 12.93% rate recorded 348 orders, with 45 late deliveries.
+
+Among the categories with relatively high order volumes, `electronics` recorded a late delivery rate of 9.81% from 2,517 orders. Similarly, `health_beauty` and `bed_bath_table` recorded rates of 8.96% and 8.75%, respectively, despite having more than 8,000 orders each.
+
+The comparison shows that late delivery rates differ across product categories. Nevertheless, the rate should be considered alongside order volume, as categories with relatively few orders can exhibit higher rates based on a small number of late deliveries.
+
+#### **3. Relationship Between Order Volume and Late Delivery Rate**
+To further examine whether order volume is associated with late delivery rates, a scatter plot was used to compare the total number of orders and late delivery rate across product categories.
+
+![Total Orders per Category](figures/RQ3_scatter_plot.png)
+
+The scatter plot shows that lower-volume categories exhibit a wider range of late delivery rates. Some have relatively high rates, while others experience very few or no late deliveries. In comparison, categories with higher order volumes generally show late delivery rates within a narrower range.
+
+A Spearman rank correlation test was conducted to assess the relationship between order volume and late delivery rate. The test produced a correlation coefficient of **0.4098** with a p-value of **0.000317**. This results indicates a moderate statistically significant positive correlation between total order and late delivery rate. In other words, categories with higher order volumes tend to have somewhat higher late delivery rates. However, the relationship is not strong enough to suggest that order volume alone explains differences in delivery performance.
+
+The results also indicate that low-volume categories can have highly late delivery rates. Therefore, a high late delivery rate in a category with relatively few orders should be interpreted cautiously, as a small number of late deliveries can result in a noticeably higher percentage. Overall, delivery performance varies across product categories, and both late delivery rates and order volumes should be considered when evaluating category-level delivery performance.
+
 ### **4.3.5. Business Insights & Recommendations**
+#### A. Business Insights
+
+1. **Delivery performance varies across product categories.** Late delivery rates ranged from 0% to 16.67%, with a median of 7.39%. This indicates that delivery reliability differs across all product categories, highlighting the need to evaluate performance at the category level.
+
+2. **Categories with the highest late delivery rates do not necessarily have the largest order volumes.** For instance, `home_comfort_2` recorded the highest late delivery rate at 16.67%, but had only 24 orders. In contrast, high-volume categories such as `bed_bath_table` and `health_beauty` recorded 811 and 775 late orders, respectively, in spite of having lower late delivery rates of 8.75% and 8.96%.
+
+3. **Low-volume categories tend to exhibit greater variability in late delivery rates.** Categories with lower total orders showed a wider range of delivery performance, meaning that a small number of late orders can substantially increase their late delivery rates. Therefore, these rates should be interpreted alongside their order volumes.
+
+4. **Order volume has a moderate positive association with late delivery rate.** The Spearman correlation coefficient of 0.4098 indicates that categories with higher order volumes tend to have somewhat higher late delivery rates. This suggests that high-volume categories also deserve attention when evaluating delivery performance, rather than focusing only on categories with the highest percentages.
+
+### Recommendations
+
+1. **Prioritize categories based on both late delivery rates and the number of late orders.** Olist should consider both metrics when evaluating categories that require operational attention. Categories with high late delivery rates may indicate potential delivery performance issues, while high-volume categories with substantial numbers of late orders may represent a larger share of delayed customer orders.
+
+2. **Investigate categories with consistently high late delivery rates.** Categories such as `home_comfort_2`, `furniture_mattress_and_upholstery`, `audio`, and `fashion_underwear_beach` should be examined further to identify potential operational factors contributing to their relatively high delay rates.
+
+3. **Monitor delivery performance in high-volume categories.** Categories such as `bed_bath_table`, `health_beauty`, and `electronics` should receive attention because even relatively moderate late delivery rates can correspond to substantial numbers of delayed orders. Monitoring these categories could help Olist identify opportunities to reduce the overall number of late deliveries.
+
+4. **Consider order volume when interpreting category-level delivery rates.** Categories with relatively few orders should be monitored over a longer period before drawing strong conclusions about their delivery performance. This would help distinguish persistent delivery issues from fluctuations caused by limited order volumes.
 
 ## **4.4. RQ4 - Seller Delivery Performance**
 ### **4.4.1. Business Question & Objectives**
