@@ -14,7 +14,7 @@ This project addresses the main business question through five research question
 1. How does the Olist Marketplace perform in terms of delivery reliability and timeliness?
 2. How does delivery performance relate to customer satisfaction in the Olist Marketplace?
 3. How does delivery performance vary across different product categories in the Olist Marketplace?
-4. How does delivery performance vary across different sellers?
+4. How does delivery performance vary across different sellers in the Olist Marketplace?
 5. How does delivery performance vary across different customer locations?
 
 ## **1.4. Project Objectives**
@@ -360,7 +360,7 @@ Several data quality issues were identified in the datasets used for the categor
 These checks ensured that the resulting dataset contained valid delivery and product category information for the subsequent analysis.
 
 ### **4.3.4. Analysis & Findings**
-#### **1. Order Distribution Across Product Categories**
+#### **A. Order Distribution Across Product Categories**
 
 ![Total Orders per Category](figures/RQ3_total_orders.png)
 
@@ -370,9 +370,9 @@ In contrast, several categories recorded considerably fewer orders. For example,
 
 The average number of orders per category was 1,313 orders, whereas the median was only 241 orders. This considerable difference indicates that order volume was not evenly distributed, with a relatively small number of categories accounting for substantially higher order volumes than others.
 
-#### **2. Late Delivery Rate Across Product Categories**
+#### **B. Late Delivery Rate Across Product Categories**
 
-![Total Orders per Category](figures/RQ3_bar_chart.png)
+![Late Delivery Rate per Category](figures/RQ3_bar_chart.png)
 
 Across the 73 evaluated product categories, late delivery rates ranged from 0% to 16.67%, with a median of 7.39%. The highest late delivery rate was observed in `home_comfort_2` at 16.67%, followed by `furniture_mattress_and_upholstery` at 13.51%, `audio` at 12.93%, and `fashion_underwear_beach` at 12.82%.
 
@@ -382,10 +382,10 @@ Among the categories with relatively high order volumes, `electronics` recorded 
 
 The comparison shows that late delivery rates differ across product categories. Nevertheless, the rate should be considered alongside order volume, as categories with relatively few orders can exhibit higher rates based on a small number of late deliveries.
 
-#### **3. Relationship Between Order Volume and Late Delivery Rate**
+#### **C. Relationship Between Order Volume and Late Delivery Rate**
 To further examine whether order volume is associated with late delivery rates, a scatter plot was used to compare the total number of orders and late delivery rate across product categories.
 
-![Total Orders per Category](figures/RQ3_scatter_plot.png)
+![Total Orders x Late Rate](figures/RQ3_scatter_plot.png)
 
 The scatter plot shows that lower-volume categories exhibit a wider range of late delivery rates. Some have relatively high rates, while others experience very few or no late deliveries. In comparison, categories with higher order volumes generally show late delivery rates within a narrower range.
 
@@ -416,10 +416,95 @@ The results also indicate that low-volume categories can have highly late delive
 
 ## **4.4. RQ4 - Seller Delivery Performance**
 ### **4.4.1. Business Question & Objectives**
+#### **A. Business Question**
+How does delivery performance vary across different sellers in the Olist Marketplace?
+
+#### **B. Objectives**
+1. Examine the distribution of orders across different sellers.
+2. Evaluate and compare late delivery rates across sellers to identify sellers with higher delivery delays.
+3. Assess whether sellers with high late delivery rates are influenced by relatively low order volumes.
+4. Visualize delivery performance across sellers to highlight differences and identify notable patterns.
+
 ### **4.4.2. Metrics & Definitions**
+
+|  **Metric** | **Definition** |
+| --- | --- |
+| **Delivery Status**| Orders are classified into two categories based on the comparison between the actual delivery date and the estimated delivery date: <br>**- On Time:** Orders delivered on or before the estimated delivery date.<br>**- Late:** Orders delivered after the estimated delivery date. |
+
 ### **4.4.3. Data Preparation & Quality Assessment**
+The preparation process involved checking the `order_items_dataset`, checking the `delivery_performance` view dataset, and validating the relationship between both datasets.
+
+- **Order Items Dataset:** The dataset contained 112,650 records, representing 98,666 unique orders and 3,095 unique sellers. No missing values were found in the `order_id` and `seller_id` columns. 
+
+- **Delivery Performance Dataset:** The `delivery_performance` view contained 96,470 delivered orders. No duplicate or missing values were found in the `order_id` column. This view was used instead of the original orders dataset because it had already been filtered to include delivered orders with valid actual delivery dates.
+
+- **Order Matching:** All 96,470 orders included in the `delivery_performance` had valid seller information attached in `order_item_dataset`.
+
+- **Final Dataset Validation:** The combined `rq4_seller_delivery` view contained 110,189 records, representing 96,470 unique orders and 2,970 unique sellers. The number of records is higher than the number of unique orders because a single order could include products from multiple sellers. Consequently, the same order could be associated with more than one seller.
+
 ### **4.2.4. Analysis & Findings**
+#### **A. Order Distribution Across Sellers**
+
+The analysis examined 2,970 sellers with a total of 96,470 orders. The distribution of orders across sellers was highly uneven, with most sellers having relatively few orders and only a small proportion managing much larger order volumes.
+
+![Total Order Histogram](figures/RQ4_total_order_hist.png)
+
+This pattern is also reflected in the descriptive statistics. The average number of orders per seller was approximately 32 orders , while the median was only 7 orders. The highest order volume reached 1,819 orders for a single seller. The large difference between the mean and median indicates a strongly right-skewed distribution which is also showed in the histogram above, suggesting that order volume was concentrated among a small number of sellers.
+
+#### **B. Delivery Performance Across Sellers**
+
+This are the descriptive statistics for late delivery volume and late delivery rate:
+
+|   | **count** | **mean** | **std** | **min** | **Q1** | **Q2** | **Q3** | **max** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Late Orders Rate** | 2970 | 8.24 | 16.84 | 0 | 0 | 0 | 10 | 100 |
+| **Late Orders Volume** | 2970 | 2.64 | 9.38 | 0 | 0 | 0 | 2 | 195 |
+
+
+The delivery performance varied across sellers. Based on the descriptive statistics, the average late delivery rate was 8.25%, while at least half of the sellers recorded no late deliveries within the analyzed dataset. The distribution of late delivery rates was also strongly right-skewed, as illustrated by the histogram below, with most sellers concentrated at relatively low late delivery rates.
+
+![Late Rate Histogram](figures/RQ4_late_rate_hist.png)
+
+However, some sellers had high late delivery rates reaching 100%. These high percentages need to be interpreted carefully as sellers with low order volume could make their late delivery rate inflated when only a few orders were late.
+
+![Late Orders Histogram](figures/RQ4_late_order_hist.png)
+
+A similar right-skewed pattern appeared in the distribution of late order volumes. The descriptive statistics and histogram showed that most sellers had relatively few late orders, while only a small group had much larger numbers of late orders. For instance, the seller with the highest number of late orders recorded 195 late orders out of 1,772 total orders, corresponding to a late delivery rate of 11%.
+
+This comparison highlights that a high late delivery rate does not necessarily related to a high number of late orders. Sellers with small order volumes may have high late delivery rates despite contributing relatively few late orders, while sellers handling larger volumes may have for more late orders even with comparatively moderate rates. Therefore, both order volume and late delivery rate are important metrics when evaluating seller-level delivery performance.
+
+#### **C. Relationship Between Seller Order Volume and Late Delivery Rate**
+
+![late order x late rate](figures/RQ4_scatter.png)
+
+The scatter plot showed that sellers that had relatively low order volumes had much greater variability in late delivery rates, ranging from 0% to 100%. On the other hand, sellers with larger order volumes generally had late delivery rates below 20%, showing a more concentrated distribution.
+
+To further evaluate the relationship between seller order volume and late delivery rate, a Spearman rank correlation test was conducted. The result showed a moderate positive correlation (ρ = 0.450), which was statistically significant (p < 0.001).
+
+This indicates that sellers handling more orders tend to have relatively higher late delivery rates. However, the correlation alone does not prove a causal relationship between order volume and delivery delays.
+
+Overall, the findings demonstrate that seller-level delivery performance varies considerably. Evaluating sellers based solely on late delivery rates could lead to misleading conclusions, especially for sellers with low order volumes. Therefore, considering both late order volume and late delivery rate provides a more balanced assessment of delivery performance across sellers.
+
 ### **4.2.5. Business Insights & Recommendations**
+#### **A. Business Insights**
+
+1. **Order distribution is highly concentrated among a small number of sellers.** Most sellers had relatively low volume of orders, while a small proportion manage substantially larger volumes. This is reflected in the difference between the mean order volume (32.93) and median (7), indicating an uneven distribution of orders across sellers.
+
+2. **Late delivery rates vary considerably across sellers.** Although atleast half of the sellers had late delivery rate of 0%, some sellers reached rates as high as 100%. However, these extreme rates were often came from low-order sellers, making their delivery performance more sensitive to individual delayed orders.
+
+3. **High late delivery rates do not necessarily indicate the largest contribution to total delayed orders.** Sellers with larger order volumes can accumulate substantial numbers of late deliveries even when their late delivery rates are relatively moderate. For example, one seller recorded 1,577 late orders out of 1,772 total orders, equivalent to an 11% late delivery rate.
+
+4. **Seller order volume has a moderate positive association with late delivery rate.** The Spearman correlation coefficient of 0.450 indicates that sellers handling more orders tend to have relatively higher late delivery rates. This suggests that order volume should be considered when evaluating seller-level delivery performance, although the relationship does not establish causation.
+
+#### **B. Recommendations**
+
+1. **Use both order volume and late delivery rate when evaluating seller performance.** Olist should avoid relying exclusively on late delivery rates when evaluating sellers. Combining order volume and late delivery rates provides a more balanced understanding of delivery performance and helps distinguish sellers with extreme rates due to limited order volumes from sellers handling substantial numbers of delayed orders.
+
+2. **Pay closer attention to sellers handling large order volumes.** Sellers with high order volumes can contribute substantially to the total number of late deliveries, even when their late delivery rates are relatively moderate. Keeping a close eye on their delivery performance could help identify opportunities to reduce the total number of delayed orders.
+
+3. **Interpret delivery performance carefully for sellers with lower order volumes.** Sellers with relatively few orders may have extreme late delivery rates due to a small number of delayed transactions. Their performance should be evaluated over a longer observation period before taking conclusions or actions.
+
+4. **Use seller-level delivery metrics as part of ongoing performance monitoring.** Olist should regularly monitor total orders, late orders, and late delivery rates to identify trends in seller delivery performance and support more informed operational evaluations.
 
 ## **4.5. RQ5 - Delivery Performance Across Customer Locations**
 ### **4.5.1. Business Question & Objectives**
