@@ -56,7 +56,7 @@ GROUP BY seller_id)
 
 SELECT
 	*,
-	ROUND(late_orders*100/total_orders, 2) AS late_rate
+	ROUND(late_orders*100.0/total_orders, 2) AS late_rate
 FROM seller_orders
 ORDER BY late_orders DESC
 

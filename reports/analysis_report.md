@@ -15,7 +15,7 @@ This project addresses the main business question through five research question
 2. How does delivery performance relate to customer satisfaction in the Olist Marketplace?
 3. How does delivery performance vary across different product categories in the Olist Marketplace?
 4. How does delivery performance vary across different sellers in the Olist Marketplace?
-5. How does delivery performance vary across different customer locations?
+5. How does delivery performance vary across different customer locations in the Olist Marketplace?
 
 ## **1.4. Project Objectives**
 Olist Marketplace across different operational dimensions and understand its relationship with customer satisfaction. Specifically, this project aims to:
@@ -434,13 +434,13 @@ How does delivery performance vary across different sellers in the Olist Marketp
 ### **4.4.3. Data Preparation & Quality Assessment**
 The preparation process involved checking the `order_items_dataset`, checking the `delivery_performance` view dataset, and validating the relationship between both datasets.
 
-- **Order Items Dataset:** The dataset contained 112,650 records, representing 98,666 unique orders and 3,095 unique sellers. No missing values were found in the `order_id` and `seller_id` columns. 
+**A. Order Items Dataset:** The dataset contained 112,650 records, representing 98,666 unique orders and 3,095 unique sellers. No missing values were found in the `order_id` and `seller_id` columns. 
 
-- **Delivery Performance Dataset:** The `delivery_performance` view contained 96,470 delivered orders. No duplicate or missing values were found in the `order_id` column. This view was used instead of the original orders dataset because it had already been filtered to include delivered orders with valid actual delivery dates.
+**B. Delivery Performance Dataset:** The `delivery_performance` view contained 96,470 delivered orders. No duplicate or missing values were found in the `order_id` column. This view was used instead of the original orders dataset because it had already been filtered to include delivered orders with valid actual delivery dates.
 
-- **Order Matching:** All 96,470 orders included in the `delivery_performance` had valid seller information attached in `order_item_dataset`.
+**C. Order Matching:** All 96,470 orders included in the `delivery_performance` had valid seller information attached in `order_item_dataset`.
 
-- **Final Dataset Validation:** The combined `rq4_seller_delivery` view contained 110,189 records, representing 96,470 unique orders and 2,970 unique sellers. The number of records is higher than the number of unique orders because a single order could include products from multiple sellers. Consequently, the same order could be associated with more than one seller.
+**D. Final Dataset Validation:** The combined `rq4_seller_delivery` view contained 110,189 records, representing 96,470 unique orders and 2,970 unique sellers. The number of records is higher than the number of unique orders because a single order could include products from multiple sellers. Consequently, the same order could be associated with more than one seller.
 
 ### **4.2.4. Analysis & Findings**
 #### **A. Order Distribution Across Sellers**
@@ -508,8 +508,30 @@ Overall, the findings demonstrate that seller-level delivery performance varies 
 
 ## **4.5. RQ5 - Delivery Performance Across Customer Locations**
 ### **4.5.1. Business Question & Objectives**
+#### **A. Business Question**
+How does delivery performance vary across different customer locations in the Olist Marketplace?
+
+#### **B. Objectives**
+1. Examine the distribution of orders across different customer locations.
+2. Evaluate and compare late delivery rates across customer locations to identify locations with higher delivery delays.
+3. Assess whether locations with high late delivery rates are influenced by relatively low order volumes.
+4. Visualize delivery performance across customer locations to highlight differences and identify notable patterns.
+
 ### **4.5.2. Metrics & Definitions**
 ### **4.5.3. Data Preparation & Quality Assessment**
+The preparation process involved checking the `delivery_performance` view dataset and `customers_dataset`, and validating the relationship between both datasets.
+
+**A. Delivery Performance Dataset:** The `delivery_performance` view contained 96,470 delivered orders. No duplicate or missing values were found in the `order_id` column. This view was used instead of the original orders dataset because it had already been filtered to include delivered orders with valid actual delivery dates.
+
+**B. Customers Dataset:** The dataset contained 99,441 records, representing 99,441 unique `customer_id` indicating ther were no duplicate customers IDs. Moreover, there were 96,096 unique customers based on `customers_unique_id`, representing the actual number of total customers. The dataset also contained 27 customer states and no NULL values were found in the `customer_id` and `customer_state` columns.
+
+**C. Order Matching:** All 96,470 orders included in the `delivery_performance` had valid seller information attached in `customers_dataset`.
+
+**D. Final Dataset Validation:** The combined `rq5_cust_location_delivery` view contained:
+- 96,470 records.
+- 96,470 unique orders.
+- 93,350 unique customers based on customer_unique_id.
+- 27 customer states.
 ### **4.5.4. Analysis & Findings**
 ### **4.5.5. Business Insights & Recommendations**
 
