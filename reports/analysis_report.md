@@ -449,7 +449,7 @@ The analysis examined 2,970 sellers with a total of 96,470 orders. The distribut
 
 ![Total Order Histogram](figures/RQ4_total_order_hist.png)
 
-This pattern is also reflected in the descriptive statistics. The average number of orders per seller was approximately 32 orders , while the median was only 7 orders. The highest order volume reached 1,819 orders for a single seller. The large difference between the mean and median indicates a strongly right-skewed distribution which is also showed in the histogram above, suggesting that order volume was concentrated among a small number of sellers.
+This pattern is also reflected in the descriptive statistics. The average number of orders per seller was approximately 32 orders , while the median was only 7 orders. The highest order volume reached 1,819 orders for a single seller, whereas the lowes was just 1 order. The large difference between the mean and median indicates a strongly right-skewed distribution which is also shown in the histogram above, suggesting that order volume was concentrated among a small number of sellers.
 
 #### **B. Delivery Performance Across Sellers**
 
@@ -532,7 +532,40 @@ The preparation process involved checking the `delivery_performance` view datase
 - 96,470 unique orders.
 - 93,350 unique customers based on customer_unique_id.
 - 27 customer states.
+
 ### **4.5.4. Analysis & Findings**
+#### **A. Order Distribution Across Customer States**
+
+![Total Order Histogram](figures/RQ5_total_order_bar.png)
+
+The analysis examined 27 customer states with a total of 96,470 orders. The distribution of orders across sellers was highly uneven, with most states recording relatively low order volumes, while only a small proportion managing much larger order volumes.
+
+![Total Order Histogram](figures/RQ5_total_order_his.png)
+
+This pattern is also reflected in the descriptive statistics. The average number of orders per state was approximately 3,573 orders , while the median was only 886 orders. The highest order volume reached 40,494 orders for a single state, whereas the lowest was just 41 orders. The large difference between the mean and median indicates a strongly right-skewed distribution which is also shown in the histogram above, suggesting that order volume was concentrated among a small number of customer states.
+
+#### **B. Delivery Performance Across Customer States**
+This are the descriptive statistics for late delivery volume and late delivery rate:
+
+|   | **count** | **mean** | **std** | **min** | **Q1** | **Q2** | **Q3** | **max** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Late Orders Rate** | 27 | 10.44 | 5.10 | 2.88 | 6.33 | 10.80 | 13.12 | 23.93 |
+| **Late Orders Volume** | 27 | 289.85 | 532.85 | 3 | 51 | 117 | 245 | 2387 |
+
+
+The delivery performance varied across customer states. Based on the descriptive statistics, the average late delivery rate was 10.44%, while at least half of the states have late rate not more than 10.80%. The late delivery rate ranged from 2.88% to 23.93%.
+
+![Late Rate Histogram](figures/RQ5_late_rate_hist.png)
+
+The distribution of late delivery rates was slightly right-skewed, as illustrated by the histogram above, with most customer states recording late delivery rates below 15% and only three states had late delivery rates more than 15%
+
+![Late Orders Histogram](figures/RQ5_late_order_hist.png)
+
+A similar right-skewed pattern appeared in the distribution of late order volumes. The descriptive statistics showed that the average number of late orders was approximately 290 orders per state, while the median was 117 orders. Most states recorded fewer than 500 late orders, whereas only three states had more than 500 late orders. The highest late order volume reached 2,387 orders in a single state.
+
+This comparison highlights that a high late delivery rate does not necessarily related to a high number of late orders. Sellers with small order volumes may have high late delivery rates despite contributing relatively few late orders, while sellers handling larger volumes may have for more late orders even with comparatively moderate rates. Therefore, both order volume and late delivery rate are important metrics when evaluating seller-level delivery performance.
+
+#### **C. Relationship Between Order Volume and Late Delivery Rate**
 ### **4.5.5. Business Insights & Recommendations**
 
 # **5. Overall Business Insights & Recommendations**
