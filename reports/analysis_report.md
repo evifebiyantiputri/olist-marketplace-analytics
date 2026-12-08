@@ -563,10 +563,83 @@ The distribution of late delivery rates was slightly right-skewed, as illustrate
 
 A similar right-skewed pattern appeared in the distribution of late order volumes. The descriptive statistics showed that the average number of late orders was approximately 290 orders per state, while the median was 117 orders. Most states recorded fewer than 500 late orders, whereas only three states had more than 500 late orders. The highest late order volume reached 2,387 orders in a single state.
 
-This comparison highlights that a high late delivery rate does not necessarily related to a high number of late orders. Sellers with small order volumes may have high late delivery rates despite contributing relatively few late orders, while sellers handling larger volumes may have for more late orders even with comparatively moderate rates. Therefore, both order volume and late delivery rate are important metrics when evaluating seller-level delivery performance.
+Comparing late delivery rates and late order volumes reveals different aspects of delivery performance across customer states as high late rates do not always align with high volume of late orders, as instance:
+- Alabama (AL): Highest late delivery rate (23.93%), but low total volume (95 late orders out of 397).
+
+- Sao Paulo (SP): Low late delivery rate (5.98%), but highest in total late volume (2,387 late orders). 
+
+- Rio de Janeiro (RJ): High volume and high rate combined (1,664 late orders; 13.47% late rate).
+
+These findings indicate that a high late delivery rate does not necessarily correspond to a high number of late orders. States with relatively low order volumes may have high late delivery rates while contributing fewer late orders overall. Conversely, states with larger order volumes may account for substantially more late orders even when their late delivery rates are relatively low. Therefore, both late delivery rate and late order volume should be considered when evaluating delivery performance across customer states.
 
 #### **C. Relationship Between Order Volume and Late Delivery Rate**
+
+### 3. Relationship Between Order Volume and Late Delivery Rate
+
+![Relationship Between Order Volume and Late Delivery Rate](figures/RQ5_scatter.png)
+
+The scatter plot above showed that customer states with relatively smaller order volumes exhibited considerable variability in late delivery rates, ranging from approximately 2.88% to 23.93%. On the other hand, higher-volume states generally recorded late delivery rates below 15%. However, the distribution did not show a clear pattern indicating that higher order volumes were consistently associated with higher or lower late delivery rates.
+
+To further evaluate the relationship between order volume and late delivery rate, a Spearman rank correlation test was conducted. The result showed an extremely weak positive correlation (ρ = 0.012), that was not statistically significant either (p = 0.9518).
+
+This result provide no statistical support to suggest a monotonic relationship between order volume and late delivery rate across customer states. In other words, states with larger order volumes did not necessarily experience higher late delivery rates, nor did states with smaller order volumes consistently record higher rates.
+
+Overall, the findings demonstrate that delivery performance varies considerably across customer states, regardless of their order volumes. Relying on either late delivery rates or order volumes could lead to incomplete conclusions. Therefore, considering both metrics provides a more balanced assessment of delivery performance and helps distinguish states with relatively high proportions of delayed orders from those contributing larger absolute numbers of late orders.
+
 ### **4.5.5. Business Insights & Recommendations**
+#### **A. Business Insights**
+
+1. **Order distribution is highly concentrated among a small number of customer states.** Most states recorded relatively low order volumes, while São Paulo (SP) alone accounted for approximately 42% of all analyzed orders, indicating an uneven geographic distribution of demand.
+
+2. **Late delivery rates vary considerably across customer states.** Late delivery rates ranged from 2.88% to 23.93%, with AL, MA, and PI recording rates above 15%, highlighting differences in delivery performance across regions.
+
+3. **High late delivery rates do not necessarily align with the high late volume orders.** AL recorded the highest late delivery rate (23.93%) but only 95 late orders, while SP had the highest late order volume (2,387) despite a relatively low late delivery rate of 5.89%.
+
+4. **Customer state order volume has no significant monotonic relationship with late delivery rate.** The Spearman correlation coefficient of 0.012 (p = 0.9518) indicates that states with larger order volumes do not necessarily have higher late delivery rates.
+
+#### **B. Recommendations**
+
+1. **Prioritize logistics capacity in high-volume customer states.** Olist should ensure adequate delivery resources and logistics capacity in states with the largest order volumes, particularly SP, RJ, and MG.
+
+2. **Pay closer attention to states with high late delivery rates.** States such as AL, MA, and PI should be further investigated to identify potential regional delivery challenges and opportunities for improvement.
+
+3. **Consider both late delivery rates and late order volumes when evaluating regional performance.** Using both metrics provides a more balanced assessment and helps distinguish states with high proportions of delayed orders from those contributing the largest numbers of late orders.
+
+4. **Monitor delivery performance independently across customer states.** Since order volume has no significant monotonic relationship with late delivery rate, Olist should regularly monitor regional delivery metrics rather than assuming that higher order volumes lead to greater delivery delays.
 
 # **5. Overall Business Insights & Recommendations**
+## **A. Business Insights**
+
+Based on the findings from the five research questions, several key insights can be identified:
+
+1. **Olist have strong overall delivery performance, but delays remain a concern.** Even though 91.89% of eligible orders were delivered on time, 8.11% still experienced delays. Some late orders also experienced exceptionally long delays, highliting that delivery reliability requires continued improvement.
+
+2. **Delivery performance is closely associated with customer satisfaction.** Late deliveries received considerably lower review scores than on-time deliveries. The statistical analysis also confirmed a significant difference in review score distributions, highliting how on-time fulfillment directly protects the overal customer experience.
+
+3. **Delivery performance varies across product categories, sellers, and customer states.** The analysis showed major differences in late delivery rates and late order volumes across these dimensions. This indicates that delivery delays are not evenly distributed throughout the marketplace, highlighting the importance to evaluate delivery performance at different operational levels
+
+4. **Order volume and late delivery rate provide different perspectives on delivery performance.** High late delivery rates do not necessarily correspond to the largest numbers of delayed orders. This is particularly evident across product categories, sellers, and customer states. Furthermore, the relationship between order volume and late delivery rate differs across these dimensions, indicating that order volume alone cannot explain delivery performance.
+
+## **B. Recommendations**
+
+Based on these findings, several recommendations can be proposed:
+
+1. **Strengthen delivery reliability and reduce exceptionally long delays.** Olist should investigate recurring delivery issues, focusing specifically on delivery with unusually long delays, and work with relevant sellers and logistics partners to improve delivery performance.
+
+2. **Prioritize customer experience when addressing delivery issues.** Given that late deliveries are associated with lower customer review scores, Olist should identify orders at risk of delays, provide timely customer notifications, and appropriate support.
+
+3. **Monitor delivery performance across different operational dimensions.** Olist should regularly monitoring delivery metrics across product categories, sellers, and customer states to identify areas with consistently high late delivery rates and investigate potential operational challenges.
+
+4. **Evaluate delivery performance using both late delivery volume and late delivery rate.** Olist should consider both metrics when prioritizing operational improvements. Late delivery rates help identify areas with a high proportion of delayed orders, while late delivery volumes highlight areas contributing the largest numbers of delays. Combining these metrics leads to more balanced and informed data-driven decisions.
+
 # **6. Conclusion**
+
+This project evaluated delivery performance in the Olist Marketplace across five operational dimensions: overall delivery reliability, customer satisfaction, product categories, sellers, and customer locations.
+
+The analysis revealed that Olist achieved a relatively high on-time delivery rate of 91.89%. However, 8.11% of eligible orders were still delivered late, with some experiencing exceptionally long delays. This indicates that despite generally strong delivery performance, delays remain an operational challenge that requires attention.
+
+The findings also demonstrated a strong relationship between delivery performance and customer satisfaction. Orders delivered on time generated considerably higher review scores than late orders, with statistical testing confirming a significant difference between the two groups. This highlights the importance of delivery reliability in maintaining a positive customer experience.
+
+Furthermore, delivery performance varied across product categories, sellers, and customer states. The analysis identified differences in late delivery rates and late order volumes across these operational dimensions. While order volume showed a moderate positive association with late delivery rates across product categories and sellers, no statistically significant relationship was found across customer states. These findings indicate that delivery performance is influenced by variations across different operational dimensions and cannot be evaluated based on order volume alone.
+
+Overall, this project highlights the necessity of multi-dimensional approach on delivery performance. Considering delivery timeliness, customer satisfaction, late delivery volume, and late delivery rates together provides a more comprehensive understanding of marketplace operations. These insights can help Olist identify areas requiring improvement, prioritize operational monitoring, and support more informed decisions to improve delivery reliability and customer experience.
