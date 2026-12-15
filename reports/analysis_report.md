@@ -345,7 +345,6 @@ How does delivery performance vary across different product categories in the Ol
 | **Delivery Status**| Orders are classified into two categories based on the comparison between the actual delivery date and the estimated delivery date: <br>**- On Time:** Orders delivered on or before the estimated delivery date.<br>**- Late:** Orders delivered after the estimated delivery date. |
 
 ### **4.3.3. Data Preparation & Quality Assessment**
-### Data Preparation & Quality Assessment
 
 Several data quality issues were identified in the datasets used for the category-level delivery analysis.
 
