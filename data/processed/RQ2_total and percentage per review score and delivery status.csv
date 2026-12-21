@@ -1,0 +1,11 @@
+review_score,delivery_status,total_orders,percentage
+1,Late,3495,46.16
+2,Late,593,7.83
+3,Late,865,11.43
+4,Late,933,12.32
+5,Late,1685,22.26
+1,On-time,5672,6.5
+2,On-time,2280,2.61
+3,On-time,6938,7.96
+4,On-time,17787,20.4
+5,On-time,54526,62.53

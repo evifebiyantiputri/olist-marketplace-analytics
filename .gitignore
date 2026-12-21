@@ -2,9 +2,6 @@
 # Raw datasets
 data/raw/
 
-# Processed datasets
-data/processed/
-
 # SQLite database
 data/*.db
 data/*.sqlite

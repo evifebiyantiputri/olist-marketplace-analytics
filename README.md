@@ -26,7 +26,7 @@ This project uses the [Brazilian E-Commerce Public Dataset by Olist](https://www
 
 The dataset consists of multiple interconnected tables covering customer information, orders, order items, products, sellers, payments, reviews, and geolocation.
 
-The analysis focuses on delivered orders from 2016 to 2018 to evaluate delivery performance across different operational dimensions.
+The analysis focuses on delivered orders from September 2016 to August 2018 to evaluate delivery performance across different operational dimensions.
 
 **Key datasets used:**
 
@@ -43,13 +43,15 @@ The analysis focuses on delivered orders from 2016 to 2018 to evaluate delivery 
 
 The following tools and technologies were used throughout the project:
 
-- **SQL (SQLITE)** – Data extraction, data cleaning, data validation, table joining, and aggregation.
-- **Python** – Exploratory data analysis, statistical analysis, and data visualization.
-- **Pandas** – Data manipulation and analysis.
-- **Matplotlib** – Data visualization.
-- **SciPy** – Statistical hypothesis testing and analysis.
-- **Jupyter Notebook** – Interactive Python analysis environment.
-- **Git & GitHub** – Version control and project documentation.
+- **Excel** - Data aggregation and create interactive dashboard
+- **SQL (SQLITE)** - Data extraction, data cleaning, data validation, table joining, and aggregation.
+- **Python** - Exploratory data analysis, statistical analysis, and data visualization.
+- **Power BI** - Create interactive dashboard
+- **Pandas** - Data manipulation and analysis.
+- **Matplotlib** - Data visualization.
+- **SciPy** - Statistical hypothesis testing and analysis.
+- **Jupyter Notebook** - Interactive Python analysis environment.
+- **Git & GitHub** - Version control and project documentation.
 
 # **KEY FINDINGS**
 ## 1. Overall Delivery Performance
@@ -94,6 +96,10 @@ Based on these findings, several recommendations can be proposed:
 ```text
 olist-marketplace-analytics/
 │
+├── dashboard/
+│   ├── excel_dashboard.xlsx
+│   └── power_bi_dashboard.pbix
+|
 ├── notebooks/
 │   ├── RQ1.ipynb
 │   ├── RQ2.ipynb
@@ -116,6 +122,7 @@ olist-marketplace-analytics/
 ```
 
 **Folder descriptions:**
+- `dashboard/` - Excel and Power BI interactive dashboards.
 - `notebooks/` – Python notebooks containing exploratory data analysis, statistical analysis, and visualizations.
 - `reports/` – Final project report documenting the analysis and findings.
 - `sql/` – SQL queries for data preparation, quality assessment, and analysis.
